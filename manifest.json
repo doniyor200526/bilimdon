@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Bilimdon — 1–9-sinf mashqlari",
+  "short_name": "Bilimdon",
+  "description": "1–9-sinf o'quvchilari uchun matematika, mantiqiy fikrlash va ingliz tili mashqlari: diagnostik test, Smart Score va ota-onalar uchun hisobot.",
+  "lang": "uz",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2346d6",
+  "theme_color": "#2346d6",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
