@@ -169,6 +169,33 @@ body.tab .top{display:none}body.tab main{padding-bottom:96px}
 .big .pbar{position:relative;z-index:1;height:8px;border-radius:99px;background:rgba(255,255,255,.35);margin-top:8px}
 .big .pbar i{display:block;height:100%;border-radius:99px;background:#fff}
 .btn.wide{width:100%;margin-top:6px}
+:root{--tc1:light-dark(#f0f3ff,#3a4370);--tc2:light-dark(#d6def8,#1d2347)}
+.fans{display:flex;gap:10px;overflow-x:auto;padding:16px 2px 8px;scrollbar-width:none}.fans::-webkit-scrollbar{display:none}
+.fan{flex:none;width:124px;min-height:94px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:14px;text-align:start;line-height:1.2}
+.fan i{font-style:normal;font-size:24px;line-height:1}.fan i.en{font:900 13px Nunito,sans-serif;background:var(--c);color:#15203d;border-radius:6px;padding:3px 5px}
+.fan.on{border:2px solid var(--c);color:color-mix(in srgb,var(--c) 70%,var(--ink));box-shadow:0 4px 0 color-mix(in srgb,var(--c) 40%,transparent)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 8px;margin-top:6px}
+.tc{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:var(--ink);font-weight:700;font-size:13px;line-height:1.25;text-align:center;padding:0}
+.tc i{position:relative;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.tc i::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg)}
+.tc i b{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,var(--tc1),var(--tc2));font:900 25px Nunito,sans-serif;box-shadow:inset 0 2px 0 rgba(255,255,255,.12)}
+.tc.done i b{background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));color:#fff}
+.tc.rec i::after{content:"";position:absolute;top:3px;right:3px;width:15px;height:15px;border-radius:50%;background:var(--tom);border:3px solid var(--bg)}
+.tc small{color:var(--mut);font-weight:800;font-size:12px}
+.pz-hero{position:relative;margin:-16px -16px 0;height:230px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,#2c3354,#4a5373);overflow:hidden}
+.pz-hero svg{width:190px;height:auto;margin-bottom:-6px}
+.pz-edit{position:absolute;left:14px;bottom:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px}
+.pz-badge{position:absolute;right:14px;bottom:14px;padding:4px 12px;border-radius:999px;background:#fff;color:#2c3354;font-weight:900;font-size:13px}.pz-badge.on{background:#a24bf5;color:#fff}
+.pz-name{font-size:26px;font-weight:900;margin:16px 0 0;text-align:center}.pz-sub{margin:2px 0 14px;text-align:center;color:var(--mut);font-weight:700}
+.pz-card{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px;margin-bottom:12px;overflow:hidden}
+.pz-card b{display:block;font-size:30px;color:#ffb23e;font-weight:900;line-height:1.1}.pz-card span{font-weight:800;color:var(--mut)}
+.pz-card svg{width:92px;height:auto;margin:-10px -8px -26px 0}
+.pz-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:58px;padding:0 18px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;margin-bottom:12px}.pz-row b{color:var(--mut)}
+.pz-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.pz-tiles>*{display:flex;align-items:center;gap:10px;min-height:70px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--c,var(--ink));font-weight:800;font-size:15px;text-align:start}
+.pz-tiles i{font-style:normal;font-size:22px}
+.pz-tiles .st i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;color:#fff}
+.pz-tiles .st b{display:block;color:var(--ink);font-size:19px;line-height:1.1}.pz-tiles .st small{color:var(--mut);font-size:12px}
 .lw{padding-bottom:0}.goal2{font-weight:700;margin:12px 0 0;max-width:440px}.goal2 .bar{height:10px;margin-top:6px}
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
 .bnav button{flex:1;max-width:120px;display:grid;justify-items:center;gap:1px;border:0;border-radius:20px;background:none;padding:7px 2px;font-size:13px;font-weight:800;color:var(--mut)}
@@ -428,32 +455,47 @@ function home(){
   </div>`;
 }
 
+const AVA=`<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M30 200c4-40 34-58 70-58s66 18 70 58z" fill="#5a3fc0"/><path d="M78 150l22 22 22-22z" fill="#fff"/><rect x="86" y="120" width="28" height="30" rx="10" fill="#f2c7a0"/><circle cx="100" cy="88" r="52" fill="#f7d2ad"/><circle cx="48" cy="92" r="11" fill="#f2c7a0"/><circle cx="152" cy="92" r="11" fill="#f2c7a0"/><path d="M48 82c-4-44 34-62 62-56 26 5 46 22 42 56-10-18-24-26-38-24-14-10-40-8-66 24z" fill="#2b2140"/><ellipse cx="80" cy="96" rx="7" ry="9" fill="#2b2140"/><ellipse cx="120" cy="96" rx="7" ry="9" fill="#2b2140"/><circle cx="82" cy="93" r="2.5" fill="#fff"/><circle cx="122" cy="93" r="2.5" fill="#fff"/><circle cx="68" cy="114" r="8" fill="#ff9e9e" opacity=".5"/><circle cx="132" cy="114" r="8" fill="#ff9e9e" opacity=".5"/><path d="M86 118q14 12 28 0" fill="none" stroke="#a0442f" stroke-width="4" stroke-linecap="round"/></svg>`;
+const IL_OLOV=`<svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 8c8 26 40 38 40 78a40 40 0 0 1-80 0c0-20 10-30 18-40 2 12 8 18 14 20-4-24 0-42 8-58z" fill="#ff8a1d"/><path d="M60 62c4 14 22 20 22 42a22 22 0 0 1-44 0c0-10 6-16 10-22 2 8 6 10 9 11-2-12 0-22 3-31z" fill="#ffd23d"/><path d="M60 100l14 14-14 14-14-14z" fill="#fff"/></svg>`;
 function profil(){
-  app.innerHTML=`<div class="hm"><h1 class="ttl">Profil</h1>
-   <div class="card pf"><div class="ava big2">${esc((S.name||"?")[0].toUpperCase())}</div><h2>${esc(S.name)}</h2><p>${gl(S.grade)} · ⭐ ${S.stars} yulduz · 🔥 ${streak()} kun</p>
-    <div class="row"><button class="btn" data-act="prof">Ism va sinfni o'zgartirish</button></div></div>
+  let n=0,ok=0;const wk=[];for(let i=6;i>=0;i--){const d=S.d[day(i)]||{n:0,ok:0};n+=d.n;ok+=d.ok;const dt=new Date();dt.setDate(dt.getDate()-i);wk.push({n:d.n,l:WD[dt.getDay()],td:!i})}
+  const mx=Math.max(1,...wk.map(w=>w.n)),P=isPrem(),dark=document.documentElement.dataset.theme!="light";
+  app.innerHTML=`<div class="hm">
+   <div class="pz-hero">${AVA}<button class="pz-edit" data-act="prof" aria-label="Ism va sinfni o'zgartirish">✎</button><span class="pz-badge${P?" on":""}">${P?"Premium":"Bepul"}</span></div>
+   <h1 class="pz-name">${esc(S.name)}</h1><p class="pz-sub">${gl(S.grade)}</p>
+   <div class="pz-card"><div><b>${streak()} kun</b><span>Faol kunlar</span></div>${IL_OLOV}</div>
+   <button class="pz-row" data-act="prem"><span>💎 Premium</span><b>${P?"faol · "+dstr(PR)+" gacha":"olish"} ›</b></button>
+   <div class="pz-tiles">
+    <button style="--c:#b46bff" data-act="report"><i>📊</i>Hisobot</button>
+    <button style="--c:#3fa9ff" data-act="diag"><i>🎯</i>Diagnostika</button>
+    <div class="st"><i style="background:#ffb23e">★</i><div><b>${S.stars}</b><small>Yulduzlar</small></div></div>
+    <div class="st"><i style="background:#5bc22f">✓</i><div><b>${n?Math.round(ok/n*100):0}%</b><small>Aniqlik (7 kun)</small></div></div>
+   </div>
+   ${lock(`<h3 style="margin-top:0">Haftalik statistika</h3><div class="week">${wk.map(w=>`<div class="${w.td?"td":""}"><span>${w.n}</span><i style="height:${w.n/mx*100}%"></i>${w.l}</div>`).join("")}</div>`,"Premium orqali ochiladi","Batafsil statistika va yutuqlarni oching")}
    <div class="card pf2">
-    <button class="li" data-act="prem"><span>💎 Premium</span><b>${PR?"faol · "+dstr(PR)+" gacha":"olish →"}</b></button>
-    <button class="li" data-act="report"><span>📊 Hisobot</span><b>→</b></button>
-    <button class="li" data-act="theme"><span>${document.documentElement.dataset.theme=="light"?"🌙 Qorong'i rejim":"☀️ Yorug' rejim"}</span><b>→</b></button>
+    <button class="li" data-act="prof"><span>✏️ Ism va sinfni o'zgartirish</span><b>›</b></button>
+    <button class="li" data-act="theme"><span>${dark?"☀️ Yorug' rejim":"🌙 Qorong'i rejim"}</span><b>›</b></button>
     <div class="li"><span>📱 Qurilma ID</span><b>${S.dev}</b></div>
    </div>
-   ${(()=>{const wk=[];for(let i=6;i>=0;i--){const d=S.d[day(i)]||{n:0};const dt=new Date();dt.setDate(dt.getDate()-i);wk.push({n:d.n,l:WD[dt.getDay()],td:!i})}const mx=Math.max(1,...wk.map(w=>w.n));
-     return lock(`<h3 style="margin-top:0">Haftalik statistika</h3><div class="week">${wk.map(w=>`<div class="${w.td?"td":""}"><span>${w.n}</span><i style="height:${w.n/mx*100}%"></i>${w.l}</div>`).join("")}</div>`,"Premium orqali ochiladi","Batafsil statistika va yutuqlarni oching")})()}
    <p class="note">Natijalar faqat shu telefonda saqlanadi.</p></div>`;
 }
 
+const FI={s:"🔢",r:"🔷",d:"🌍",h:"🔤",m:"➗",l:"🧩",e:"EN"},FC={s:"#ffb23e",r:"#ff6a8a",d:"#3fc1a5",h:"#4fa3ff",m:"#8be04e",l:"#b46bff",e:"#ffd84d"};
+const tIc=t=>{const n=t.n.toLowerCase();return/qo'sh.*ayir|ayir.*qo'sh/.test(n)?"±":/kasr|qism/.test(n)?"½":/foiz/.test(n)?"%":/daraja|kvadrat/.test(n)?"x²":/tenglama/.test(n)?"x=":/qo'sh/.test(n)?"+":/ayir/.test(n)?"−":/ko'payt/.test(n)?"×":/bo'l/.test(n)?"÷":/perimetr|yuza|hajm|burchak|shakl/.test(n)?"▱":/taqqos/.test(n)?"<>":/masala/.test(n)?"✎":/tartib|qavs/.test(n)?"( )":/o'nli/.test(n)?"0,5":/son/.test(n)?"123":t.s=="e"?"Aa":FI[t.s]};
+let LF=null;   // O'rganishda tanlangan fan
 function learn(){
-  const g=S.grade,d=tday(),L=list(g),dg=L.filter(t=>t.s=="m").length*2+L.filter(t=>t.s!="m").length;
-  const col=([s,name])=>{const ts_=L.filter(t=>t.s==s).map(t=>({t,k:kOf(t,g)}));ts_.sort((a,b)=>S.rec.includes(b.k)-S.rec.includes(a.k));if(!ts_.length)return"";
-    return`<section><h2>${name}</h2>${ts_.map(({t,k})=>{const x=ts(k);return`<button class="topic" data-act="go" data-v="${k}"><span class="tn">${t.n}${x.s>=100?'<em class="tag ok">O\'zlashtirildi</em>':S.rec.includes(k)?'<em class="tag">Tavsiya</em>':""}</span><span class="ts"><span class="bar"><i style="width:${x.s}%"></i></span><small>${x.s}</small></span></button>`}).join("")}</section>`};
-  app.innerHTML=`<div class="wrap lw">
+  const g=S.grade,d=tday(),L=list(g),fs=FAN.filter(f=>L.some(t=>t.s==f[0]));
+  const f=fs.some(x=>x[0]==LF)?LF:(fs.find(x=>x[0]=="m")||fs[0])[0],nm=fs.find(x=>x[0]==f)[1],c=FC[f];
+  const ts_=L.filter(t=>t.s==f).map(t=>({t,k:kOf(t,g)}));
+  app.innerHTML=`<div class="hm lw">
    <h1 class="ttl">O'rganish</h1>
    ${gradeChips(g)}
    <div class="goal2">Kunlik maqsad: <b>${Math.min(d.n,GOAL)} / ${GOAL}</b> savol<div class="bar"><i style="width:${Math.min(100,d.n/GOAL*100)}%"></i></div></div>
-  </div>
-  <div class="wrap"><div class="subj">${FAN.map(col).join("")}</div>
-  <p class="note">Har bir mavzuda savollar cheksiz yaratiladi. To'g'ri javob Smart Score'ni oshiradi, xato javob biroz kamaytiradi. 100 ball — mavzu o'zlashtirildi.</p></div>`;
+   <div class="fans" role="tablist" aria-label="Fanlar">${fs.map(([x,n])=>`<button class="fan${x==f?" on":""}" role="tab" aria-selected="${x==f}" style="--c:${FC[x]}" data-act="fan" data-v="${x}"><i${x=="e"?' class="en"':""}>${FI[x]}</i><span>${n}</span></button>`).join("")}</div>
+   <h2>${nm}</h2>
+   <div class="tgrid">${ts_.map(({t,k})=>{const x=ts(k),rec=S.rec.includes(k)&&x.s<100;return`<button class="tc${rec?" rec":""}${x.s>=100?" done":""}" style="--c:${c};--p:${x.s}" data-act="go" data-v="${k}" aria-label="${esc(t.n)}, ${x.s} ball${rec?", tavsiya":""}"><i><b>${tIc(t)}</b></i><span>${t.n}</span><small>${x.s>=100?"✓ o'zlashtirildi":x.s+" ball"}</small></button>`}).join("")}</div>
+   <p class="note">Qizil nuqta — tavsiya etilgan mavzu. Doira to'lsa (100 ball), mavzu o'zlashtirilgan bo'ladi.</p>
+  </div>`;
 }
 
 function qView(head,q,state){
@@ -736,6 +778,7 @@ const act={
   theme:()=>{S.theme=document.documentElement.dataset.theme=="light"?"dark":"light";document.documentElement.dataset.theme=S.theme;save();go({v:"profil"})},
   report:()=>go({v:"report"}),
   grade:v=>{S.grade=+v;save();go({v:V.v=="learn"?"learn":"home"})},
+  fan:v=>{LF=v;learn()},
   go:k=>{if(!PR&&!freeLeft())return go({v:"prem",lim:1});V={v:"prac",k,q:gen(k),st:null};header();nav();practice();window.scrollTo(0,0)},
   next:()=>{if(!PR&&!freeLeft())return go({v:"prem",lim:1});V.q=gen(V.k);V.st=null;practice()},
   prem:()=>go({v:"prem"}),
