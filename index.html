@@ -109,6 +109,7 @@ label{font-weight:800;display:block;margin:14px 0 6px}
 .narx div{border:2px solid var(--line);border-radius:15px;padding:12px;text-align:center;font-size:14px}
 .narx b{display:block;font-size:18px;color:var(--blue);white-space:nowrap}
 @media(max-width:420px){.chip{padding:6px 11px;font-size:14px;min-height:34px}}
+.paybtn{display:flex;align-items:center;justify-content:center;width:100%;margin:6px 0 4px;text-decoration:none;font-size:19px;min-height:58px}
 .devid{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:12px;border-radius:15px;background:var(--bg)}
 .devid b{font:900 24px Nunito,sans-serif;letter-spacing:.12em;flex:1}
 .devid span{width:100%;font-size:13px;opacity:.7}
@@ -651,7 +652,7 @@ function answer(v){
    Premium kodni faqat egasidagi maxfiy kalit yarata oladi; ilova uni ochiq kalit bilan tekshiradi.
    Kod faqat bitta qurilmada (S.dev) va muddati tugaguncha ishlaydi. */
 const FREE=15;
-const PREMIUM={oylik:"100 000 so'm",yillik:"1 000 000 so'm",tg:"bilimdon_admin1"};   // tg: to'lov uchun Telegram username (@ belgisiz)
+const PREMIUM={oylik:"100 000 so'm",yillik:"1 000 000 so'm",tg:"bilimdon_admin1",bot:""};   // bot: to'lov boti username (@ belgisiz); bo'sh bo'lsa — adminga yozish   // tg: to'lov uchun Telegram username (@ belgisiz)
 const PUBKEY={"kty":"EC","crv":"P-256","x":"SuhgH1ak5O5hM2cpY3XnjtuTbBH6s-DXhHjGhWnBYFU","y":"2uccJzQoJfL4tvMXcEzN0okrHKyP3HtrVpIwro9FUCE"};
 let PR=0;   // premium tugaydigan kun raqami (0 — premium yo'q); faqat imzo tekshirilgandan keyin o'rnatiladi
 const dnum=()=>Math.floor(Date.now()/864e5);
@@ -683,8 +684,12 @@ function prem(){
    <h2>Bilimdon Premium</h2>
    <ul><li>Barcha sinflar va bog'cha mashqlari — cheksiz</li><li>Kuniga ${FREE} ta cheklov yo'q</li><li>Diagnostik test va ota-ona hisoboti (ular bepul ham)</li></ul>
    <div class="narx"><div><b>${PREMIUM.oylik}</b>1 oy</div><div><b>${PREMIUM.yillik}</b>1 yil</div></div>
+   ${PREMIUM.bot?`<a class="btn paybtn" href="https://t.me/${esc(PREMIUM.bot)}?start=${S.dev}" target="_blank" rel="noopener">💳 To'lash</a>
    <h3>Qanday olinadi?</h3>
-   <ol><li>${tg?`Telegram'da yozing: <a href="https://t.me/${esc(tg)}" target="_blank" rel="noopener"><b>@${esc(tg)}</b></a>`:"Ilova egasiga yozing"} va quyidagi <b>qurilma ID</b> ni yuboring.</li><li>To'lov qiling.</li><li>Sizga kod yuboriladi — uni pastga joylang.</li></ol>
+   <ol><li><b>To'lash</b> tugmasini bosing — Telegram'da bot ochiladi va tarifni tanlaysiz.</li><li>Bot ko'rsatgan kartaga pul o'tkazing va chek <b>skrinshotini</b> botga yuboring.</li><li>To'lov tasdiqlangach, bot havola yuboradi — uni bosing, Premium o'zi yoqiladi.</li></ol>
+   <p class="note">Savollar bo'lsa: ${tg?`<a href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">@${esc(tg)}</a>`:"ilova egasi"}</p>`:`
+   <h3>Qanday olinadi?</h3>
+   <ol><li>${tg?`Telegram'da yozing: <a href="https://t.me/${esc(tg)}" target="_blank" rel="noopener"><b>@${esc(tg)}</b></a>`:"Ilova egasiga yozing"} va quyidagi <b>qurilma ID</b> ni yuboring.</li><li>To'lov qiling.</li><li>Sizga kod yuboriladi — uni pastga joylang.</li></ol>`}
    <div class="devid"><span>Qurilma ID</span><b>${S.dev}</b><button class="btn sec" data-act="pcopy">Nusxa olish</button></div>
    <label for="pk">Faollashtirish kodi</label><textarea id="pk" class="pk" rows="3" autocomplete="off" spellcheck="false" placeholder="Kodni shu yerga joylang"></textarea>
    <div class="row" style="margin-top:12px"><button class="btn" data-act="pact">Faollashtirish</button><button class="btn sec" data-act="home">Bosh sahifa</button></div>
