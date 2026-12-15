@@ -103,6 +103,16 @@ label{font-weight:800;display:block;margin:14px 0 6px}
 .opts.kid{grid-template-columns:repeat(2,1fr)}
 .opts.kid .opt{font-size:clamp(26px,8vw,42px);min-height:92px;line-height:1.2;word-break:break-word}
 .say{margin-left:8px;padding:4px 12px;border-radius:99px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);font-weight:900;font-size:15px}
+.chip.pr{background:var(--sun);color:#15203d}
+.prem ul,.prem ol{padding-left:22px;line-height:1.6}
+.narx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.narx div{border:2px solid var(--line);border-radius:15px;padding:12px;text-align:center;font-size:14px}
+.narx b{display:block;font-size:18px;color:var(--blue);white-space:nowrap}
+@media(max-width:420px){.chip{padding:6px 11px;font-size:14px;min-height:34px}}
+.devid{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:12px;border-radius:15px;background:var(--bg)}
+.devid b{font:900 24px Nunito,sans-serif;letter-spacing:.12em;flex:1}
+.devid span{width:100%;font-size:13px;opacity:.7}
+textarea.pk{min-height:84px;font:14px/1.4 monospace;word-break:break-all}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -291,7 +301,7 @@ const app=document.getElementById("app"),hdr=document.getElementById("hdr");
 let V={v:"home"};
 
 function header(){
-  hdr.innerHTML=S.name?`<span class="chip">${S.stars} yulduz</span>${AI?`<button class="chip" data-act="ustoz">AI ustoz</button>`:""}<button class="chip" data-act="report">Hisobot</button>`:"";
+  hdr.innerHTML=S.name?`<button class="chip${PR?"":" pr"}" data-act="prem">${PR?"Premium ✓":"Premium"}</button><span class="chip">${S.stars} yulduz</span>${AI?`<button class="chip" data-act="ustoz">AI ustoz</button>`:""}<button class="chip" data-act="report">Hisobot</button>`:"";
 }
 
 const PIC=`<svg viewBox="0 0 360 260" role="img" aria-label="Daftar, qalam va misollar">
@@ -422,7 +432,7 @@ function onboard(){
 
 function focus(){const a=document.getElementById("ans");if(a&&!a.disabled)a.focus({preventScroll:true});else document.getElementById("nx")?.focus({preventScroll:true})}
 
-function go(view){header();if(!S.name&&view!=="reg")return onboard();V=view||{v:"home"};({home,report}[V.v]||home)();window.scrollTo(0,0)}
+function go(view){header();if(!S.name&&view!=="reg")return onboard();V=view||{v:"home"};({home,report,prem}[V.v]||home)();window.scrollTo(0,0)}
 
 /* ---------- AI ustoz (Claude) ---------- */
 let AI=null,TTS=null,DICT=null,CH=null;
@@ -517,12 +527,58 @@ function answer(v){
   if(V.v=="prac"){
     if(V.st)return;const ok=judge(V.q,v);
     if(ok==null){document.getElementById("msg").textContent="Javobni son ko'rinishida yozing (masalan 12, −3, 2,5 yoki 3/4).";return}
-    const was=ts(V.k).s;record(V.k,ok,1);V.st={v,ok,win:was<100&&ts(V.k).s>=100};header();practice();
+    const was=ts(V.k).s;record(V.k,ok,1);if(!PR){if(!S.pf||S.pf.d!=day())S.pf={d:day(),n:0};S.pf.n++;save()}V.st={v,ok,win:was<100&&ts(V.k).s>=100};header();practice();
   }else if(V.v=="diag"){
     const it=V.D[V.i],ok=judge(it.q,v);
     if(ok==null){document.getElementById("msg").textContent="Javobni son ko'rinishida yozing.";return}
     it.ok=ok;record(it.k,ok,0);header();V.i++;V.i<V.D.length?diag():diagEnd();
   }
+}
+
+/* ---------- Premium obuna ----------
+   Bepul: kuniga FREE ta mashq savoli (diagnostik test va hisobot doim bepul).
+   Premium kodni faqat egasidagi maxfiy kalit yarata oladi; ilova uni ochiq kalit bilan tekshiradi.
+   Kod faqat bitta qurilmada (S.dev) va muddati tugaguncha ishlaydi. */
+const FREE=15;
+const PREMIUM={oylik:"19 900 so'm",yillik:"149 000 so'm",tg:"bilimdon_admin1"};   // tg: to'lov uchun Telegram username (@ belgisiz)
+const PUBKEY={"kty":"EC","crv":"P-256","x":"SuhgH1ak5O5hM2cpY3XnjtuTbBH6s-DXhHjGhWnBYFU","y":"2uccJzQoJfL4tvMXcEzN0okrHKyP3HtrVpIwro9FUCE"};
+let PR=0;   // premium tugaydigan kun raqami (0 — premium yo'q); faqat imzo tekshirilgandan keyin o'rnatiladi
+const dnum=()=>Math.floor(Date.now()/864e5);
+const dstr=n=>{const d=new Date(n*864e5);return String(d.getUTCDate()).padStart(2,"0")+"."+String(d.getUTCMonth()+1).padStart(2,"0")+"."+d.getUTCFullYear()};
+if(!S.dev){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=new Uint8Array(8);crypto.getRandomValues(r);S.dev=[...r].map(x=>A[x%32]).join("");save()}
+const freeLeft=()=>Math.max(0,FREE-(S.pf&&S.pf.d==day()?S.pf.n:0));
+const b64u=t=>{t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";return Uint8Array.from(atob(t),c=>c.charCodeAt(0))};
+let KEYP=null;
+async function verifyCode(code){
+  try{
+    const m=String(code).replace(/\s/g,"").match(/^([A-Z2-9]{8})-(\d{5,6})-([A-Za-z0-9_-]{80,90})$/);
+    if(!m||m[1]!==S.dev)return 0;
+    KEYP=KEYP||crypto.subtle.importKey("jwk",PUBKEY,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+    const ok=await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},await KEYP,b64u(m[3]),new TextEncoder().encode(m[1]+"."+m[2]));
+    return ok?+m[2]:0;
+  }catch(e){return 0}
+}
+async function activate(code){
+  const exp=await verifyCode(code);
+  if(!exp)return"Kod noto'g'ri yoki boshqa telefon uchun berilgan.";
+  if(exp<dnum())return"Bu kodning muddati "+dstr(exp)+" da tugagan.";
+  S.prem=String(code).replace(/\s/g,"");save();PR=exp;return"";
+}
+function prem(){
+  const left=freeLeft(),tg=PREMIUM.tg;
+  if(PR&&PR>=dnum()){app.innerHTML=`<div class="wrap"><div class="card"><h2>Premium faol ✓</h2><p>${dstr(PR)} gacha barcha mashqlar cheksiz.</p><p class="note">Muddatni uzaytirish uchun yangi kod oling.${tg?` <a href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">@${esc(tg)}</a>`:""}</p><p class="note">Qurilma ID: <b>${S.dev}</b></p><div class="row"><button class="btn sec" data-act="home">Bosh sahifa</button></div></div></div>`;return}
+  app.innerHTML=`<div class="wrap"><div class="card prem">
+   ${V.lim?`<div class="fb win"><b>Bugungi ${FREE} ta bepul savol tugadi 🎉</b>Ertaga yana ${FREE} ta savol bepul ochiladi. Cheksiz mashq qilish uchun — Premium.</div>`:""}
+   <h2>Bilimdon Premium</h2>
+   <ul><li>Barcha sinflar va bog'cha mashqlari — cheksiz</li><li>Kuniga ${FREE} ta cheklov yo'q</li><li>Diagnostik test va ota-ona hisoboti (ular bepul ham)</li></ul>
+   <div class="narx"><div><b>${PREMIUM.oylik}</b>1 oy</div><div><b>${PREMIUM.yillik}</b>1 yil</div></div>
+   <h3>Qanday olinadi?</h3>
+   <ol><li>${tg?`Telegram'da yozing: <a href="https://t.me/${esc(tg)}" target="_blank" rel="noopener"><b>@${esc(tg)}</b></a>`:"Ilova egasiga yozing"} va quyidagi <b>qurilma ID</b> ni yuboring.</li><li>To'lov qiling.</li><li>Sizga kod yuboriladi — uni pastga joylang.</li></ol>
+   <div class="devid"><span>Qurilma ID</span><b>${S.dev}</b><button class="btn sec" data-act="pcopy">Nusxa olish</button></div>
+   <label for="pk">Faollashtirish kodi</label><textarea id="pk" class="pk" rows="3" autocomplete="off" spellcheck="false" placeholder="Kodni shu yerga joylang"></textarea>
+   <div class="row" style="margin-top:12px"><button class="btn" data-act="pact">Faollashtirish</button><button class="btn sec" data-act="home">Bosh sahifa</button></div>
+   <p class="note" id="msg">${left&&!V.lim?`Bugun yana ${left} ta savol bepul.`:""}</p>
+  </div></div>`;
 }
 
 /* bog'cha savollarini ovoz chiqarib o'qish */
@@ -535,8 +591,11 @@ const act={
   home:()=>go(),
   report:()=>go({v:"report"}),
   grade:v=>{S.grade=+v;save();go()},
-  go:k=>{V={v:"prac",k,q:gen(k),st:null};header();practice();window.scrollTo(0,0)},
-  next:()=>{V.q=gen(V.k);V.st=null;practice()},
+  go:k=>{if(!PR&&!freeLeft())return go({v:"prem",lim:1});V={v:"prac",k,q:gen(k),st:null};header();practice();window.scrollTo(0,0)},
+  next:()=>{if(!PR&&!freeLeft())return go({v:"prem",lim:1});V.q=gen(V.k);V.st=null;practice()},
+  prem:()=>go({v:"prem"}),
+  pcopy:async()=>{const m=document.getElementById("msg");try{await navigator.clipboard.writeText(S.dev);m.textContent="Qurilma ID nusxalandi — Telegram'ga joylang."}catch(e){m.textContent="Qurilma ID: "+S.dev}},
+  pact:async()=>{const m=document.getElementById("msg"),c=document.getElementById("pk").value;if(!c.trim()){m.textContent="Avval kodni joylang.";return}m.textContent="Tekshirilmoqda…";const e=await activate(c);if(e){m.textContent=e;return}header();go({v:"prem"})},
   opt:v=>answer(v),
   check:()=>{const a=document.getElementById("ans");if(a&&a.value.trim())answer(a.value)},
   key:v=>{const a=document.getElementById("ans");if(!a)return;const p=a.selectionStart??a.value.length;a.value=a.value.slice(0,p)+v+a.value.slice(a.selectionEnd??p);a.focus();a.setSelectionRange(p+1,p+1)},
@@ -559,6 +618,11 @@ document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id=="cf"){
 document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;if(e.target.id=="ans"){e.preventDefault();act.check()}else if(V.v=="prac"&&V.st&&e.target.tagName!=="BUTTON"&&e.target.id!=="ci"){e.preventDefault();act.next()}});
 
 go();
+(async()=>{
+  const h=location.hash.match(/^#p=(.+)$/);
+  if(h){history.replaceState(null,"",location.pathname+location.search);const e=await activate(decodeURIComponent(h[1]));if(!e){header();return go({v:"prem"})}if(S.name)go({v:"prem"})}
+  if(S.prem&&!PR){const x=await verifyCode(S.prem);if(x&&x>=dnum()){PR=x;header();if(V.v=="prem")go({v:"prem"})}}
+})();
 
 /* ilova sifatida o'rnatilganda internetsiz ishlashi uchun (claude.ai ichida bu o'chiq) */
 try{if("serviceWorker"in navigator&&location.protocol=="https:"&&!location.host.endsWith("claude.ai")&&!location.host.endsWith("claudeusercontent.com"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
