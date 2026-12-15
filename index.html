@@ -106,6 +106,26 @@ label{font-weight:800;display:block;margin:14px 0 6px}
 .chip.pr{background:var(--sun);color:#15203d}
 .prem ul,.prem ol{padding-left:22px;line-height:1.6}
 .narx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.narx button{border:2px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;font:700 14px Nunito,sans-serif;background:var(--bg);color:var(--mut);position:relative}
+.narx button b{display:block;font-size:clamp(14px,4.1vw,19px);white-space:nowrap;color:var(--ink);margin-bottom:2px}
+.narx button.on{border-color:#a24bf5;background:color-mix(in srgb,#a24bf5 14%,var(--card))}
+.narx button.on::after{content:"✓";position:absolute;top:6px;right:9px;width:20px;height:20px;border-radius:50%;background:#a24bf5;color:#fff;font-size:12px;line-height:20px}
+.narx em{display:block;font-style:normal;font-size:12px;color:var(--ok);font-weight:900}
+.step{display:flex;gap:12px;margin:16px 0 6px;align-items:flex-start}
+.step>i{flex:none;width:30px;height:30px;border-radius:50%;background:#a24bf5;color:#fff;font:900 15px/30px Nunito,sans-serif;text-align:center;font-style:normal}
+.step>div{flex:1;min-width:0}.step p{margin:2px 0;color:var(--mut)}
+.kbox{margin-top:8px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#2a2f86,#7a2bd6);color:#fff}
+.kbox .kn{font:900 clamp(16px,5vw,22px) ui-monospace,monospace;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbox small{display:block;opacity:.85;margin-top:2px;font-weight:700}
+.kbox button{margin-top:10px;background:#fff;color:#2a2f86;border:0;border-radius:12px;font-weight:900;padding:10px 16px;min-height:44px}
+.btn.violet{background:#a24bf5}
+details.kod{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px}details.kod summary{cursor:pointer;font-weight:800;color:var(--mut);min-height:40px;display:flex;align-items:center}
+.lock{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin:14px 0;background:var(--card)}
+.lock-in{filter:blur(7px);opacity:.5;pointer-events:none;user-select:none;padding:14px;max-height:430px;overflow:hidden}
+.lock-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:4px}
+.lock-ov .li2{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:color-mix(in srgb,#a24bf5 25%,var(--card));margin-bottom:8px}
+.lock-ov b{font-size:20px}.lock-ov p{margin:0 0 12px;color:var(--mut);max-width:300px}
+.lock-ov .btn{min-width:min(100%,280px);border-radius:999px}
 .narx div{border:2px solid var(--line);border-radius:15px;padding:12px;text-align:center;font-size:14px}
 .narx b{display:block;font-size:18px;color:var(--blue);white-space:nowrap}
 @media(max-width:420px){.chip{padding:6px 11px;font-size:14px;min-height:34px}}
@@ -167,6 +187,7 @@ body.tab .top{display:none}body.tab main{padding-bottom:96px}
   <div class="tb" id="hdr"></div>
 </header>
 <main id="app"><p class="wrap">Yuklanmoqda…</p></main>
+<script src="karta.js"></script>
 <script>
 {
 /* ---------- yordamchilar ---------- */
@@ -417,6 +438,8 @@ function profil(){
     <button class="li" data-act="theme"><span>${document.documentElement.dataset.theme=="light"?"🌙 Qorong'i rejim":"☀️ Yorug' rejim"}</span><b>→</b></button>
     <div class="li"><span>📱 Qurilma ID</span><b>${S.dev}</b></div>
    </div>
+   ${(()=>{const wk=[];for(let i=6;i>=0;i--){const d=S.d[day(i)]||{n:0};const dt=new Date();dt.setDate(dt.getDate()-i);wk.push({n:d.n,l:WD[dt.getDay()],td:!i})}const mx=Math.max(1,...wk.map(w=>w.n));
+     return lock(`<h3 style="margin-top:0">Haftalik statistika</h3><div class="week">${wk.map(w=>`<div class="${w.td?"td":""}"><span>${w.n}</span><i style="height:${w.n/mx*100}%"></i>${w.l}</div>`).join("")}</div>`,"Premium orqali ochiladi","Batafsil statistika va yutuqlarni oching")})()}
    <p class="note">Natijalar faqat shu telefonda saqlanadi.</p></div>`;
 }
 
@@ -507,12 +530,12 @@ function report(){
     <div class="kpi"><b>${streak()}</b>ketma-ket kun</div>
     <div class="kpi"><b>${mast} / ${L.length}</b>o'zlashtirilgan mavzu</div>
    </div>
-   <h3>Oxirgi 7 kun</h3>
+   ${lock(`<h3>Oxirgi 7 kun</h3>
    <div class="week">${wk.map(w=>`<div class="${w.td?"td":""}"><span>${w.n}</span><i style="height:${w.n/mx*100}%"></i>${w.l}</div>`).join("")}</div>
    <h3>Mavzular</h3>
    <table class="stack"><thead><tr><th>Mavzu</th><th>Smart Score</th><th>Savollar</th><th>Aniqlik</th></tr></thead><tbody>
    ${L.map(({t,k})=>{const x=ts(k);return`<tr><td>${t.n}</td><td>${x.s}</td><td>${x.n}</td><td>${x.n?Math.round(x.ok/x.n*100)+"%":"—"}</td></tr>`}).join("")}
-   </tbody></table>
+   </tbody></table>`,"Premium orqali ochiladi","Haftalik grafik va har bir mavzu bo'yicha batafsil natijalar")}
    <h3>Ota-onaga yuborish uchun</h3>
    <textarea id="rep" readonly>${esc(reportText())}</textarea>
    <div class="row" style="margin-top:10px"><button class="btn blue" data-act="copy">Nusxa olish</button><button class="btn sec" data-act="home">Bosh sahifa</button></div>
@@ -654,7 +677,9 @@ function answer(v){
 const FREE=15;
 const PREMIUM={oylik:"100 000 so'm",yillik:"1 000 000 so'm",tg:"bilimdon_admin1",bot:"BiBilimdon_2026bot"};   // bot: to'lov boti username (@ belgisiz); bo'sh bo'lsa — adminga yozish   // tg: to'lov uchun Telegram username (@ belgisiz)
 const PUBKEY={"kty":"EC","crv":"P-256","x":"SuhgH1ak5O5hM2cpY3XnjtuTbBH6s-DXhHjGhWnBYFU","y":"2uccJzQoJfL4tvMXcEzN0okrHKyP3HtrVpIwro9FUCE"};
-let PR=0;   // premium tugaydigan kun raqami (0 — premium yo'q); faqat imzo tekshirilgandan keyin o'rnatiladi
+let PR=0;
+const isPrem=()=>PR&&PR>=dnum();
+const lock=(h,t,s)=>isPrem()?h:`<div class="lock"><div class="lock-in" aria-hidden="true" inert>${h}</div><div class="lock-ov"><span class="li2">🔒</span><b>${t}</b><p>${s}</p><button class="btn violet" data-act="prem">Premiumni ochish</button></div></div>`;   // premium tugaydigan kun raqami (0 — premium yo'q); faqat imzo tekshirilgandan keyin o'rnatiladi
 const dnum=()=>Math.floor(Date.now()/864e5);
 const dstr=n=>{const d=new Date(n*864e5);return String(d.getUTCDate()).padStart(2,"0")+"."+String(d.getUTCMonth()+1).padStart(2,"0")+"."+d.getUTCFullYear()};
 if(!S.dev){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=new Uint8Array(8);crypto.getRandomValues(r);S.dev=[...r].map(x=>A[x%32]).join("");save()}
@@ -682,17 +707,19 @@ function prem(){
   app.innerHTML=`<div class="wrap"><div class="card prem">
    ${V.lim?`<div class="fb win"><b>Bugungi ${FREE} ta bepul savol tugadi 🎉</b>Ertaga yana ${FREE} ta savol bepul ochiladi. Cheksiz mashq qilish uchun — Premium.</div>`:""}
    <h2>Bilimdon Premium</h2>
-   <ul><li>Barcha sinflar va bog'cha mashqlari — cheksiz</li><li>Kuniga ${FREE} ta cheklov yo'q</li><li>Diagnostik test va ota-ona hisoboti (ular bepul ham)</li></ul>
-   <div class="narx"><div><b>${PREMIUM.oylik}</b>1 oy</div><div><b>${PREMIUM.yillik}</b>1 yil</div></div>
-   ${PREMIUM.bot?`<a class="btn paybtn" href="https://t.me/${esc(PREMIUM.bot)}?start=${S.dev}" target="_blank" rel="noopener">💳 To'lash</a>
-   <h3>Qanday olinadi?</h3>
-   <ol><li><b>To'lash</b> tugmasini bosing — Telegram'da bot ochiladi va tarifni tanlaysiz.</li><li>Bot ko'rsatgan kartaga pul o'tkazing va chek <b>skrinshotini</b> botga yuboring.</li><li>To'lov tasdiqlangach, bot havola yuboradi — uni bosing, Premium o'zi yoqiladi.</li></ol>
-   <p class="note">Savollar bo'lsa: ${tg?`<a href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">@${esc(tg)}</a>`:"ilova egasi"}</p>`:`
-   <h3>Qanday olinadi?</h3>
-   <ol><li>${tg?`Telegram'da yozing: <a href="https://t.me/${esc(tg)}" target="_blank" rel="noopener"><b>@${esc(tg)}</b></a>`:"Ilova egasiga yozing"} va quyidagi <b>qurilma ID</b> ni yuboring.</li><li>To'lov qiling.</li><li>Sizga kod yuboriladi — uni pastga joylang.</li></ol>`}
+   <ul><li>Barcha sinflar va bog'cha mashqlari — cheksiz</li><li>Kuniga ${FREE} ta cheklov yo'q</li><li>Batafsil statistika: haftalik grafik va mavzular bo'yicha natijalar</li></ul>
+   ${(()=>{const pl=V.pl||0,K=window.KARTA||{},kn=String(K.raqam||"").trim(),sum=pl?PREMIUM.yillik:PREMIUM.oylik,bot=PREMIUM.bot;
+   return`<div class="narx"><button class="${pl?"":"on"}" data-act="plan" data-v="0"><b>${PREMIUM.oylik}</b>1 oy</button><button class="${pl?"on":""}" data-act="plan" data-v="1"><b>${PREMIUM.yillik}</b>1 yil<em>2 oy bepul</em></button></div>
+   <div class="step"><i>1</i><div><b>${sum} ni kartaga o'tkazing</b><p>Click, Payme yoki bank ilovangiz orqali.</p>
+    ${kn?`<div class="kbox"><div class="kn">${esc(kn)}</div>${K.egasi?`<small>${esc(K.egasi)}</small>`:""}<button data-act="kcopy">Karta raqamini nusxalash</button></div>`:`<p class="note">Karta raqami keyingi qadamda Telegram'da ko'rsatiladi.</p>`}</div></div>
+   <div class="step"><i>2</i><div><b>Chek skrinshotini yuboring</b><p>Telegram ochiladi — rasmni yuborsangiz kifoya, telefon ID va tarif o'zi boradi.</p>
+    ${bot?`<a class="btn violet paybtn" href="https://t.me/${esc(bot)}?start=${S.dev}_${pl}" target="_blank" rel="noopener">📸 Chekni yuborish</a>`:`<a class="btn violet paybtn" href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">📸 Chekni yuborish</a>`}</div></div>
+   <div class="step"><i>3</i><div><b>Premium yoqiladi</b><p>To'lov tekshirilgach, Telegram'ga havola keladi — uni bosing, hammasi shu.</p></div></div>`})()}
+   <details class="kod"><summary>Kodingiz bormi? Shu yerga joylang</summary>
    <div class="devid"><span>Qurilma ID</span><b>${S.dev}</b><button class="btn sec" data-act="pcopy">Nusxa olish</button></div>
    <label for="pk">Faollashtirish kodi</label><textarea id="pk" class="pk" rows="3" autocomplete="off" spellcheck="false" placeholder="Kodni shu yerga joylang"></textarea>
-   <div class="row" style="margin-top:12px"><button class="btn" data-act="pact">Faollashtirish</button><button class="btn sec" data-act="home">Bosh sahifa</button></div>
+   <div class="row" style="margin-top:12px"><button class="btn" data-act="pact">Faollashtirish</button></div>
+   ${tg?`<p class="note">Savollar bo'lsa: <a href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">@${esc(tg)}</a></p>`:""}</details>
    <p class="note" id="msg">${left&&!V.lim?`Bugun yana ${left} ta savol bepul.`:""}</p>
   </div></div>`;
 }
@@ -712,6 +739,8 @@ const act={
   go:k=>{if(!PR&&!freeLeft())return go({v:"prem",lim:1});V={v:"prac",k,q:gen(k),st:null};header();nav();practice();window.scrollTo(0,0)},
   next:()=>{if(!PR&&!freeLeft())return go({v:"prem",lim:1});V.q=gen(V.k);V.st=null;practice()},
   prem:()=>go({v:"prem"}),
+  plan:v=>{V.pl=+v;prem()},
+  kcopy:async()=>{const k=String((window.KARTA||{}).raqam||"").replace(/\s/g,""),m=document.getElementById("msg");try{await navigator.clipboard.writeText(k);m.textContent="Karta raqami nusxalandi ✓"}catch(e){m.textContent="Karta: "+k}},
   pcopy:async()=>{const m=document.getElementById("msg");try{await navigator.clipboard.writeText(S.dev);m.textContent="Qurilma ID nusxalandi — Telegram'ga joylang."}catch(e){m.textContent="Qurilma ID: "+S.dev}},
   pact:async()=>{const m=document.getElementById("msg"),c=document.getElementById("pk").value;if(!c.trim()){m.textContent="Avval kodni joylang.";return}m.textContent="Tekshirilmoqda…";const e=await activate(c);if(e){m.textContent=e;return}header();go({v:"prem"})},
   opt:v=>answer(v),

@@ -1,7 +1,7 @@
 // Bilimdon: ilovani internetsiz ishlatish uchun fayllarni telefonda saqlaydi.
 // Yangi versiya chiqarganda VERSIYA raqamini oshiring.
-const VERSIYA = "bilimdon-v7";
-const FAYLLAR = ["./", "./index.html", "./manifest.json",
+const VERSIYA = "bilimdon-v8";
+const FAYLLAR = ["./", "./index.html", "./karta.js", "./manifest.json",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-192.png", "./icons/maskable-512.png"];
 
 self.addEventListener("install", e => {
@@ -18,6 +18,13 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   // Sahifaning o'zi: avval internetdan (yangi versiya uchun), bo'lmasa saqlangani
+  // Karta ma'lumoti: avval internetdan (yangilansa darhol ko'rinadi), bo'lmasa saqlangani
+  if (url.origin === location.origin && url.pathname.endsWith("/karta.js")) {
+    e.respondWith(fetch(e.request).then(r => {
+      const nusxa = r.clone(); caches.open(VERSIYA).then(c => c.put(e.request, nusxa)); return r;
+    }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+    return;
+  }
   if (e.request.mode === "navigate") {
     e.respondWith(fetch(e.request).then(r => {
       const nusxa = r.clone(); caches.open(VERSIYA).then(c => c.put("./index.html", nusxa)); return r;
