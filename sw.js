@@ -1,6 +1,6 @@
 // Bilimdon: ilovani internetsiz ishlatish uchun fayllarni telefonda saqlaydi.
 // Yangi versiya chiqarganda VERSIYA raqamini oshiring.
-const VERSIYA = "bilimdon-v9";
+const VERSIYA = "bilimdon-v10";
 const FAYLLAR = ["./", "./index.html", "./karta.js", "./manifest.json",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-192.png", "./icons/maskable-512.png"];
 

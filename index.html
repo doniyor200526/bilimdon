@@ -163,6 +163,25 @@ body.tab .top{display:none}body.tab main{padding-bottom:96px}
 .big .il{position:absolute;right:-8px;bottom:6px;width:46%;max-width:240px;height:auto}
 .big.o .il{bottom:auto;top:30px}
 .qb{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50% 50% 50% 16px;background:#ffe14d;color:#4daa2a;font:900 30px Nunito,sans-serif}
+.ban{position:relative;overflow:hidden;display:block;width:100%;border:0;border-radius:24px;padding:22px 22px;min-height:128px;margin-bottom:16px;background:radial-gradient(circle at 85% 20%,#4a2c86 0,transparent 55%),linear-gradient(135deg,#231a45,#33215e);color:#fff;text-align:start}
+.ban h3{margin:0 0 8px;font:900 italic clamp(22px,6.4vw,28px)/1.05 Nunito,sans-serif;letter-spacing:.02em;background:linear-gradient(90deg,#c48bff,#ff8fd6);-webkit-background-clip:text;background-clip:text;color:transparent;transform:skewX(-6deg);transform-origin:left}
+.ban p{margin:0;max-width:56%;font-weight:700;font-size:14px;line-height:1.35;position:relative;z-index:1}
+.ban svg{position:absolute;right:-4px;bottom:-12px;width:46%;max-width:210px;height:auto}
+.ban .sp{position:absolute;color:#6b4bb8;font-size:20px}
+.big.n{background:linear-gradient(135deg,#18284a,#22365f)}.big.n .wb{background:rgba(255,255,255,.1);color:#5cc8ff}
+.big.n p{opacity:.75}
+.mc{--c:#6bc93a;position:relative;overflow:hidden;border-radius:22px;padding:20px;margin-bottom:14px;min-height:160px;background:color-mix(in srgb,var(--c) 13%,var(--card));border:1px solid color-mix(in srgb,var(--c) 25%,var(--line))}
+.mc.b{--c:#1aa7ec}.mc.v{--c:#8b5cf6}
+.mc .tx{position:relative;z-index:1;max-width:62%}
+.mc h3{margin:0 0 6px;font-size:23px;font-weight:900;color:var(--c)}
+.mc p{margin:0 0 14px;font-weight:700;font-size:14px;line-height:1.4;color:var(--mut)}.mc p b{color:var(--ink)}
+.mc .mb{border:0;border-radius:12px;min-height:46px;padding:0 24px;font-weight:900;font-size:16px;background:var(--c);color:#fff}.mc .mb:disabled{opacity:.55}
+.mc svg{position:absolute;right:-2px;bottom:-4px;width:40%;max-width:170px;height:auto}
+.mqh{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:18px}
+#mqt{min-width:64px;text-align:center;padding:6px 12px;border-radius:999px;background:var(--blue);color:#fff;font-weight:900}
+.okc{color:var(--ok);font-weight:900}.badc{color:var(--bad);font-weight:900}
+.mres{text-align:center}.mres .big1{font-size:64px;font-weight:900;color:var(--blue);line-height:1;margin:10px 0}
+.cz{display:flex;flex-direction:column;margin-bottom:14px}.cz .msg{font-weight:600;line-height:1.45}.cz .msg.u{background:#3f8f2c}
 .badge{display:inline-flex;align-items:center;gap:6px;background:#a35cff;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:800}
 .big .pb{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;margin-top:22px;font-size:14px;font-weight:800}
 .big .pb span+span{opacity:.8}
@@ -412,6 +431,8 @@ const PIC=`<svg viewBox="0 0 360 260" role="img" aria-label="Daftar, qalam va mi
 /* ---------- bosh sahifa (Asosiy) ---------- */
 const gradeChips=g=>`<div class="gsc" role="group" aria-label="Sinf">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<button class="${n==g?"on":""}" data-act="grade" data-v="${n}">${gl(n)}</button>`).join("")}</div>`;
 const IL_LUPA=`<svg class="il" viewBox="0 0 220 220" aria-hidden="true"><rect x="40" y="70" width="120" height="140" rx="14" fill="#fff" transform="rotate(-8 100 140)"/><g stroke="#cfe9c0" stroke-width="3" transform="rotate(-8 100 140)">${[0,1,2,3,4].map(i=>`<line x1="56" x2="144" y1="${104+i*22}" y2="${104+i*22}"/>`).join("")}</g><text x="66" y="132" font-family="Nunito" font-weight="900" font-size="30" fill="#2346d6" transform="rotate(-8 100 140)">2+3</text><circle cx="140" cy="92" r="46" fill="rgba(255,255,255,.35)" stroke="#2b5d1a" stroke-width="12"/><circle cx="128" cy="80" r="12" fill="#fff" opacity=".8"/><rect x="168" y="124" width="22" height="70" rx="10" fill="#8b4a1c" transform="rotate(-40 179 159)"/><path d="M30 40l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ffe14d"/></svg>`;
+const IL_QAHRAMON=`<svg viewBox="0 0 220 180" aria-hidden="true"><path d="M70 100c-30 10-58 40-66 70 40-10 70-20 96-44z" fill="#f2b632"/><path d="M78 102c-20 14-40 40-44 62 28-8 50-22 66-40z" fill="#ffd25e"/><rect x="88" y="96" width="62" height="74" rx="24" fill="#f4f4ff"/><path d="M106 118h20l-14 18h16l-24 26 6-20h-12z" fill="#a35cff"/><rect x="150" y="104" width="44" height="18" rx="9" fill="#f4f4ff" transform="rotate(-28 150 104)"/><circle cx="196" cy="80" r="12" fill="#f7d2ad"/><rect x="62" y="118" width="30" height="16" rx="8" fill="#f4f4ff" transform="rotate(30 62 118)"/><circle cx="56" cy="140" r="10" fill="#f7d2ad"/><rect x="108" y="84" width="22" height="16" fill="#f2c7a0"/><circle cx="119" cy="56" r="34" fill="#f7d2ad"/><path d="M84 56c-6-30 22-48 46-42 22 4 30 20 24 40-6-12-16-16-24-14-8-10-26-12-46 16z" fill="#2b2140"/><path d="M96 26l-10-12 18 6zM118 18l2-14 8 14z" fill="#2b2140"/><ellipse cx="108" cy="60" rx="5" ry="7" fill="#2b2140"/><ellipse cx="132" cy="60" rx="5" ry="7" fill="#2b2140"/><path d="M110 76q10 9 20 0" fill="none" stroke="#a0442f" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+const IL_USTOZ=`<svg class="il" viewBox="0 0 220 220" aria-hidden="true"><circle cx="112" cy="128" r="80" fill="#5bc22f"/><path d="M52 208c6-34 30-48 60-48s54 14 60 48z" fill="#1f6b2a"/><circle cx="112" cy="112" r="44" fill="#f7d2ad"/><path d="M70 108c-2-30 24-46 46-42 22 4 38 18 36 42-8-14-20-18-30-16-12-8-32-6-52 16z" fill="#2b2140"/><ellipse cx="96" cy="116" rx="6" ry="8" fill="#2b2140"/><ellipse cx="128" cy="116" rx="6" ry="8" fill="#2b2140"/><path d="M100 136q12 9 24 0" fill="none" stroke="#a0442f" stroke-width="4" stroke-linecap="round"/><path d="M48 58l64-26 64 26-64 26z" fill="#1d7a35"/><path d="M80 70v22c20 10 44 10 64 0V70l-32 13z" fill="#15602a"/><path d="M168 62v40" stroke="#ffd23d" stroke-width="4"/><circle cx="168" cy="106" r="7" fill="#ffd23d"/><rect x="150" y="150" width="46" height="56" rx="6" fill="#fff" transform="rotate(10 173 178)"/><g stroke="#4fa3ff" stroke-width="5" stroke-linecap="round" transform="rotate(10 173 178)"><path d="M160 196v-12M172 196v-22M184 196v-30"/></g></svg>`;
 const IL_SOVGA=`<svg class="il" viewBox="0 0 220 220" aria-hidden="true"><rect x="40" y="96" width="140" height="104" rx="12" fill="#4fa3ff"/><rect x="30" y="70" width="160" height="36" rx="10" fill="#7cc0ff"/><rect x="100" y="70" width="20" height="130" fill="#2f6fe0"/><path d="M110 70c-30-40-62-22-50-6 8 10 30 8 50 6zM110 70c30-40 62-22 50-6-8 10-30 8-50 6z" fill="#2f6fe0"/><path d="M186 30l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="#7bea5c"/><path d="M28 140l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#ffe14d"/></svg>`;
 function home(){
   const g=S.grade,d=tday(),L=list(g),dg=L.filter(t=>t.s=="m").length*2+L.filter(t=>t.s!="m").length;
@@ -449,6 +470,12 @@ function home(){
     </div>${IL_SOVGA}
     ${PR?"":`<div class="pb"><span>Bugun bepul: ${left} ta savol qoldi</span><span>Kuniga ${FREE} ta</span></div><div class="pbar"><i style="width:${used/FREE*100}%"></i></div>`}
    </div>
+   ${isPrem()?"":`<button class="ban" data-act="prem" aria-label="Bilimdon Premium"><span class="sp" style="left:46%;top:14px">✦</span><span class="sp" style="right:12px;top:10px">✦</span><h3>BILIMDON PREMIUM</h3><p>Hoziroq barcha imkoniyatlarni oching va tezroq o'rganing</p>${IL_QAHRAMON}</button>`}
+   <div class="big n"><div class="tx">
+     <h3>Haftalik hisobot</h3>
+     <p>Farzandingizning natijalari, kuchli va takrorlash kerak bo'lgan mavzulari</p>
+     <button class="wb" data-act="report">Ko'rish →</button>
+    </div>${IL_USTOZ}</div>
    <h2>${pick.length?"Davom ettiramiz":"Barcha mavzular o'zlashtirildi! 🎉"}</h2>
    ${pick.map(({t,k})=>{const x=ts(k);return`<button class="topic" data-act="go" data-v="${k}"><span class="tn">${t.n}${S.rec.includes(k)?'<em class="tag">Tavsiya</em>':""}</span><span class="ts"><span class="bar"><i style="width:${x.s}%"></i></span><small>${x.s}</small></span></button>`}).join("")}
    <button class="btn sec wide" data-act="tab" data-v="learn">Barcha mavzular (${mast} / ${L.length} o'zlashtirildi) →</button>
@@ -496,6 +523,74 @@ function learn(){
    <div class="tgrid">${ts_.map(({t,k})=>{const x=ts(k),rec=S.rec.includes(k)&&x.s<100;return`<button class="tc${rec?" rec":""}${x.s>=100?" done":""}" style="--c:${c};--p:${x.s}" data-act="go" data-v="${k}" aria-label="${esc(t.n)}, ${x.s} ball${rec?", tavsiya":""}"><i><b>${tIc(t)}</b></i><span>${t.n}</span><small>${x.s>=100?"✓ o'zlashtirildi":x.s+" ball"}</small></button>`}).join("")}</div>
    <p class="note">Qizil nuqta — tavsiya etilgan mavzu. Doira to'lsa (100 ball), mavzu o'zlashtirilgan bo'ladi.</p>
   </div>`;
+}
+
+/* ---------- Chat: AI ustoz bo'lsa — u, bo'lmasa ilova bo'yicha yordamchi ---------- */
+const FAQ=[
+ ["Qaysi mavzudan boshlay?",()=>{const k=S.rec.find(k=>ts(k).s<100);return k?`Sizga tavsiya: «${tOf(k).n}». O'rganish bo'limida qizil nuqtali doirani bosing.`:`Avval Asosiy sahifadagi diagnostik testni topshiring — u qaysi mavzulardan boshlashni aniqlab beradi.`}],
+ ["Bugun qancha yechdim?",()=>{const d=tday();return`Bugun ${d.n} ta savol yechdingiz, ${d.ok} tasi to'g'ri. Kunlik maqsad — ${GOAL} ta.${d.n>=GOAL?" Maqsad bajarildi, barakalla! 🎉":` Yana ${GOAL-d.n} ta qoldi.`}`}],
+ ["Smart Score nima?",()=>`Har bir mavzu bo'yicha 0 dan 100 gacha ball. To'g'ri javob uni oshiradi, xato biroz kamaytiradi. 100 ball — mavzu o'zlashtirildi.`],
+ ["Premium qanday olinadi?",()=>`«Premiumni ochish» tugmasini bosing: tarifni tanlang, kartaga pul o'tkazing va chek skrinshotini Telegram orqali yuboring. Tasdiqlangach, Premium o'zi yoqiladi.`],
+ ["Natijalarni qayerda ko'raman?",()=>`Profil → Hisobot. U yerda 7 kunlik natijalar va ota-onaga yuborish uchun tayyor matn bor.`],
+ ["Musobaqa qanday ishlaydi?",()=>`Tezkor bellashuvda 60 soniyada iloji boricha ko'p misol yechasiz va rekordingizni yangilaysiz. Kunlik sinov — kuniga 10 ta savol, bajarsangiz +15 ⭐.`]];
+let CM=[];
+function chat(){
+  if(AI)return act.ustoz();
+  app.innerHTML=`<div class="hm"><h1 class="ttl">Chat</h1>
+   <div class="cz"><div class="msg a">👋 Salom, ${esc(S.name)}! Men Bilimdon yordamchisiman. Savolni tanlang:</div>
+   ${CM.map(([w,t])=>`<div class="msg ${w}">${esc(t)}</div>`).join("")}</div>
+   <div class="chips">${FAQ.map((f,i)=>`<button data-act="faq" data-v="${i}">${f[0]}</button>`).join("")}</div>
+   ${PREMIUM.tg?`<a class="btn sec wide paybtn" href="https://t.me/${esc(PREMIUM.tg)}" target="_blank" rel="noopener">✈️ Boshqa savol — Telegram'da yozish</a>`:""}
+  </div>`;
+}
+
+/* ---------- Musobaqa: telefonning o'zida — tezkor bellashuv (60 s) va kunlik sinov (10 savol) ---------- */
+const IL_KUBOK=`<svg viewBox="0 0 160 160" aria-hidden="true"><path d="M50 30h60v30a30 30 0 0 1-60 0z" fill="#ffc83d"/><path d="M50 40H32a18 18 0 0 0 20 24M110 40h18a18 18 0 0 1-20 24" fill="none" stroke="#ffc83d" stroke-width="8"/><rect x="72" y="88" width="16" height="24" fill="#f29a1d"/><rect x="52" y="112" width="56" height="16" rx="4" fill="#f29a1d"/><path d="M80 40l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#fff"/></svg>`;
+const IL_CHAQMOQ=`<svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="86" cy="84" r="54" fill="#1aa7ec" opacity=".25"/><circle cx="86" cy="84" r="40" fill="#fff"/><circle cx="86" cy="84" r="40" fill="none" stroke="#1aa7ec" stroke-width="8"/><path d="M86 84V58M86 84l16 10" stroke="#15203d" stroke-width="6" stroke-linecap="round"/><rect x="78" y="26" width="16" height="10" rx="3" fill="#1aa7ec"/><path d="M30 40l-8 22h12l-6 20 18-28H34l6-14z" fill="#ffc83d"/></svg>`;
+const IL_RAKETA=`<svg viewBox="0 0 160 160" aria-hidden="true"><path d="M112 20c-34 6-58 30-66 64l26 26c34-8 58-32 64-66 1-14-10-25-24-24z" fill="#f4f4ff"/><circle cx="104" cy="56" r="13" fill="#8b5cf6"/><path d="M46 84l-18 4-8 20 26-6zM72 110l-4 18-20 8 6-26z" fill="#8b5cf6"/><path d="M50 106c-10 4-18 16-20 30 14-2 26-10 30-20z" fill="#ff8a1d"/><path d="M48 112c-5 3-9 9-10 16 7-1 13-5 15-10z" fill="#ffd23d"/></svg>`;
+let MT=0,MR=null;
+const mpool=()=>list(S.grade).map(t=>kOf(t,S.grade));
+function musobaqa(){
+  const g=S.grade,z=(S.tz||{})[g]||0,kd=S.ks&&S.ks.d==day()?S.ks:null;
+  app.innerHTML=`<div class="hm"><h1 class="ttl">Musobaqa</h1>
+   <div class="mc"><div class="tx"><h3>Rekordlar</h3><p>${gl(g)} · tezkor bellashuvdagi eng yaxshi natijangiz: <b>${z}</b> ta to'g'ri javob</p><button class="mb" data-act="tez">${z?"Rekordni yangilash":"Birinchi rekord"}</button></div>${IL_KUBOK}</div>
+   <div class="mc b"><div class="tx"><h3>Tezkor bellashuv</h3><p>60 soniyada qancha ko'p misol yecha olasiz? Har bir to'g'ri javob +1 ⭐</p><button class="mb" data-act="tez">Bellashish</button></div>${IL_CHAQMOQ}</div>
+   <div class="mc v"><div class="tx"><h3>Kunlik sinov</h3><p>${kd?`Bugun bajarildi ✓ <b>${kd.r} / 10</b>. Ertaga yangi sinov!`:`Bugun ham davom eting! 10 ta savol — bajarsangiz <b>+15 ⭐</b>`}</p><button class="mb" data-act="kun"${kd?" disabled":""}>${kd?"Bajarildi":"Boshlash"}</button></div>${IL_RAKETA}</div>
+   <p class="note">Musobaqa savollari kunlik bepul limitga kirmaydi.</p>
+  </div>`;
+}
+function mnext(){V.q=gen(P(mpool()));mq()}
+function mq(){
+  const q=V.q,t=V.mode=="tez";
+  app.innerHTML=`<div class="wrap"><div class="qcard">
+   <div class="mqh"><b>${t?"⚡ Tezkor bellashuv":"🚀 Kunlik sinov"}</b><span id="mqt">${t?Math.max(0,Math.ceil((V.end-Date.now())/1000))+" s":(V.i+1)+" / 10"}</span></div>
+   <p class="sub">To'g'ri: <b>${V.ok}</b>${V.last==null?"":V.last?' · <span class="okc">✓ to\'g\'ri</span>':` · <span class="badc">✗ javob: ${esc(V.la)}</span>`}</p>
+   ${q.sub?`<p class="sub">${esc(q.sub)}</p>`:""}
+   <div class="q${!q.K&&(q.L||q.q.length>24)?" long":""}${q.K?" kid":""}">${esc(q.q)}</div>
+   ${q.o?`<div class="opts${q.K?" kid":""}">${q.o.map(o=>`<button class="opt" data-act="mo" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`
+     :`<input class="ans" id="mans" inputmode="text" autocomplete="off" aria-label="Javob"><div class="row" style="margin-top:12px"><button class="btn" data-act="mc">Tekshirish</button></div>`}
+   <p class="note" id="msg"></p>
+   <div class="row" style="margin-top:10px"><button class="btn sec" data-act="mstop">To'xtatish</button></div>
+  </div></div>`;
+  document.getElementById("mans")?.focus({preventScroll:true});
+}
+function mans(v){
+  if(V.v!="mq")return;const ok=judge(V.q,v);
+  if(ok==null){document.getElementById("msg").textContent="Javobni son ko'rinishida yozing (masalan 12, −3, 2,5 yoki 3/4).";return}
+  V.n++;if(ok)V.ok++;V.last=!!ok;V.la=shown(V.q);
+  if(V.mode=="kun"&&++V.i>=10)return mfin();
+  if(V.mode=="tez"&&Date.now()>=V.end)return mfin();
+  mnext();
+}
+function mfin(){
+  if(V.v!="mq")return;clearInterval(MT);const g=S.grade;let h,bonus;MR={mode:V.mode,n:V.n,ok:V.ok};
+  if(V.mode=="tez"){S.tz=S.tz||{};const old=S.tz[g]||0,rec=V.ok>old;if(rec)S.tz[g]=V.ok;S.stars+=V.ok;bonus=V.ok;
+    h=rec&&V.ok?`<h2>Yangi rekord! 🎉</h2>`:`<h2>Vaqt tugadi!</h2><p>Rekordingiz: ${old}</p>`}
+  else{S.ks={d:day(),r:V.ok};bonus=15+V.ok;S.stars+=bonus;h=`<h2>Kunlik sinov bajarildi! 🚀</h2>`}
+  save();V={v:"mqr"};header();nav();
+  app.innerHTML=`<div class="wrap"><div class="card mres">${h}<div class="big1"></div></div></div>`;
+  app.querySelector(".big1").textContent=(MR.ok)+" ✓";
+  app.querySelector(".mres").insertAdjacentHTML("beforeend",`<p>${MR.n} ta savoldan ${MR.ok} tasi to'g'ri · +${bonus} ⭐</p><div class="row" style="justify-content:center">${MR.mode=="tez"?'<button class="btn" data-act="tez">Yana bir bor</button>':""}<button class="btn sec" data-act="tab" data-v="musobaqa">Musobaqa</button></div>`);
 }
 
 function qView(head,q,state){
@@ -600,16 +695,17 @@ function onboard(){
 
 function focus(){const a=document.getElementById("ans");if(a&&!a.disabled)a.focus({preventScroll:true});else document.getElementById("nx")?.focus({preventScroll:true})}
 
-const TABS=["home","learn","report","profil","prem"];
+const TABS=["home","learn","chat","ustoz","musobaqa","report","profil","prem"];
 function nav(){
   let n=document.getElementById("bnav");
   const on=S.name&&TABS.includes(V.v);document.body.classList.toggle("tab",!!on);
   if(!on){n?.remove();return}
   if(!n){n=document.createElement("nav");n.id="bnav";n.className="bnav";n.setAttribute("aria-label","Bo'limlar");document.body.append(n)}
-  const it=[["home","🏠","Asosiy"],["learn","📚","O'rganish"],...(AI?[["ustoz","🤖","AI ustoz"]]:[]),["report","📊","Hisobot"],["profil","👤","Profil"]];
-  n.innerHTML=it.map(([v,ic,l])=>`<button class="${V.v==v?"on":""}" data-act="tab" data-v="${v}"${V.v==v?' aria-current="page"':""}><b>${ic}</b>${l}</button>`).join("");
+  const it=[["home","🏠","Asosiy"],["learn","📚","O'rganish"],["chat","💬","Chat"],["musobaqa","🏆","Musobaqa"],["profil","👤","Profil"]];
+  const cur=V.v=="ustoz"?"chat":V.v=="report"||V.v=="prem"?"profil":V.v;
+  n.innerHTML=it.map(([v,ic,l])=>`<button class="${cur==v?"on":""}" data-act="tab" data-v="${v}"${cur==v?' aria-current="page"':""}><b>${ic}</b>${l}</button>`).join("");
 }
-function go(view){header();if(!S.name&&view!=="reg"){V={v:"reg"};nav();return onboard()}V=view||{v:"home"};({home,learn,report,prem,profil}[V.v]||home)();nav();window.scrollTo(0,0)}
+function go(view){header();if(!S.name&&view!=="reg"){V={v:"reg"};nav();return onboard()}V=view||{v:"home"};({home,learn,report,prem,profil,chat,musobaqa}[V.v]||home)();nav();window.scrollTo(0,0)}
 
 /* ---------- AI ustoz (Claude) ---------- */
 let AI=null,TTS=null,DICT=null,CH=null;
@@ -779,6 +875,13 @@ const act={
   report:()=>go({v:"report"}),
   grade:v=>{S.grade=+v;save();go({v:V.v=="learn"?"learn":"home"})},
   fan:v=>{LF=v;learn()},
+  faq:v=>{const f=FAQ[+v];if(!f)return;CM.push(["u",f[0]],["a",f[1]()]);CM=CM.slice(-12);chat();window.scrollTo(0,document.body.scrollHeight)},
+  tez:()=>{clearInterval(MT);V={v:"mq",mode:"tez",n:0,ok:0,end:Date.now()+60000,last:null};header();nav();mnext();window.scrollTo(0,0);
+    MT=setInterval(()=>{if(V.v!="mq"){clearInterval(MT);return}const r=Math.ceil((V.end-Date.now())/1000);if(r<=0)return mfin();const el=document.getElementById("mqt");if(el)el.textContent=r+" s"},250)},
+  kun:()=>{if(S.ks&&S.ks.d==day())return;clearInterval(MT);V={v:"mq",mode:"kun",n:0,ok:0,i:0,last:null};header();nav();mnext();window.scrollTo(0,0)},
+  mo:v=>mans(v),
+  mc:()=>{const a=document.getElementById("mans");if(a&&a.value.trim())mans(a.value)},
+  mstop:()=>{clearInterval(MT);go({v:"musobaqa"})},
   go:k=>{if(!PR&&!freeLeft())return go({v:"prem",lim:1});V={v:"prac",k,q:gen(k),st:null};header();nav();practice();window.scrollTo(0,0)},
   next:()=>{if(!PR&&!freeLeft())return go({v:"prem",lim:1});V.q=gen(V.k);V.st=null;practice()},
   prem:()=>go({v:"prem"}),
@@ -805,7 +908,7 @@ const act={
 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||b.disabled)return;e.preventDefault();act[b.dataset.act]?.(b.dataset.v,b)});
 document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id=="cf"){const c=document.getElementById("ci");const t=c.value;if(t.trim()&&!CH?.busy){c.value="";ask(t)}return}const n=document.getElementById("nm").value.trim();if(!n)return;S.name=n;save();go()});
-document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;if(e.target.id=="ans"){e.preventDefault();act.check()}else if(V.v=="prac"&&V.st&&e.target.tagName!=="BUTTON"&&e.target.id!=="ci"){e.preventDefault();act.next()}});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;if(e.target.id=="ans"){e.preventDefault();act.check()}else if(e.target.id=="mans"){e.preventDefault();act.mc()}else if(V.v=="prac"&&V.st&&e.target.tagName!=="BUTTON"&&e.target.id!=="ci"){e.preventDefault();act.next()}});
 
 go();
 (async()=>{
