@@ -317,7 +317,7 @@ const PIC=`<svg viewBox="0 0 360 260" role="img" aria-label="Daftar, qalam va mi
 
 function home(){
   const g=S.grade,d=tday(),L=list(g),dg=L.filter(t=>t.s=="m").length*2+L.filter(t=>t.s!="m").length;
-  const col=([s,name])=>{const ts_=L.filter(t=>t.s==s).map(t=>({t,k:kOf(t,g)}));ts_.sort((a,b)=>S.rec.includes(b.k)-S.rec.includes(a.k));
+  const col=([s,name])=>{const ts_=L.filter(t=>t.s==s).map(t=>({t,k:kOf(t,g)}));ts_.sort((a,b)=>S.rec.includes(b.k)-S.rec.includes(a.k));if(!ts_.length)return"";
     return`<section><h2>${name}</h2>${ts_.map(({t,k})=>{const x=ts(k);return`<button class="topic" data-act="go" data-v="${k}"><span class="tn">${t.n}${x.s>=100?'<em class="tag ok">O\'zlashtirildi</em>':S.rec.includes(k)?'<em class="tag">Tavsiya</em>':""}</span><span class="ts"><span class="bar"><i style="width:${x.s}%"></i></span><small>${x.s}</small></span></button>`}).join("")}</section>`};
   app.innerHTML=`<section class="hero"><div>
    <p>Salom, ${esc(S.name)}!</p>
