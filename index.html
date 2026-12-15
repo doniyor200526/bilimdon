@@ -110,6 +110,11 @@ label{font-weight:800;display:block;margin:14px 0 6px}
 .narx button b{display:block;font-size:clamp(14px,4.1vw,19px);white-space:nowrap;color:var(--ink);margin-bottom:2px}
 .narx button.on{border-color:#a24bf5;background:color-mix(in srgb,#a24bf5 14%,var(--card))}
 .narx button.on::after{content:"✓";position:absolute;top:6px;right:9px;width:20px;height:20px;border-radius:50%;background:#a24bf5;color:#fff;font-size:12px;line-height:20px}
+.ofr{border:2px solid #a24bf5;border-radius:16px;padding:14px 16px;margin:6px 0 4px;background:color-mix(in srgb,#a24bf5 8%,var(--card))}
+.ofr p{margin:0 0 10px;font-weight:700;line-height:1.45}.ofr .row{gap:8px}.ofr .btn{min-height:44px;padding:0 16px;font-size:15px}
+.ofr.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}.ofr.on p{margin:0}
+.pay.off{opacity:.38;filter:grayscale(.6);pointer-events:none;user-select:none}
+.oft h3{margin:22px 0 6px;font-size:18px}.oft p,.oft li{line-height:1.55;color:var(--ink)}.oft ol,.oft ul{padding-left:22px}.oft .note{margin-top:4px}
 .narx small{display:block;margin-top:3px;font-size:11px;font-weight:800;color:var(--mut);opacity:.85}
 .narx em{display:block;font-style:normal;font-size:12px;color:var(--ok);font-weight:900}
 .step{display:flex;gap:12px;margin:16px 0 6px;align-items:flex-start}
@@ -512,6 +517,7 @@ function profil(){
    <div class="card pf2">
     <button class="li" data-act="prof"><span>✏️ Ism va sinfni o'zgartirish</span><b>›</b></button>
     <button class="li" data-act="theme"><span>${dark?"☀️ Yorug' rejim":"🌙 Qorong'i rejim"}</span><b>›</b></button>
+    <button class="li" data-act="oferta"><span>📄 Ommaviy oferta</span><b>›</b></button>
     <div class="li"><span>📱 Qurilma ID</span><b>${S.dev}</b></div>
    </div>
    <p class="note">Natijalar faqat shu telefonda saqlanadi.</p></div>`;
@@ -868,7 +874,7 @@ function nav(){
   const cur=V.v=="ustoz"?"chat":V.v=="report"||V.v=="prem"?"profil":V.v;
   n.innerHTML=it.map(([v,ic,l])=>`<button class="${cur==v?"on":""}" data-act="tab" data-v="${v}"${cur==v?' aria-current="page"':""}><b>${ic}</b>${l}</button>`).join("");
 }
-function go(view){header();if(!S.name&&view!=="reg"){V={v:"reg"};nav();return onboard()}V=view||{v:"home"};({home,learn,report,prem,profil,chat,musobaqa,sert:sertifikat}[V.v]||home)();nav();window.scrollTo(0,0)}
+function go(view){header();if(!S.name&&view!=="reg"){V={v:"reg"};nav();return onboard()}V=view||{v:"home"};({home,learn,report,prem,profil,chat,musobaqa,oferta,sert:sertifikat}[V.v]||home)();nav();window.scrollTo(0,0)}
 
 /* ---------- AI ustoz (Claude) ---------- */
 let AI=null,TTS=null,DICT=null,CH=null;
@@ -1003,6 +1009,51 @@ async function activate(code){
   if(exp<dnum())return"Bu kodning muddati "+dstr(exp)+" da tugagan.";
   S.prem=String(code).replace(/\s/g,"");save();PR=exp;return"";
 }
+/* ---------- Ommaviy oferta: to'lovdan oldin ko'rsatiladi ---------- */
+const OFV="2026-12-15";                       // matn o'zgarsa sanani yangilang — rozilik qayta so'raladi
+const OFOK=()=>S.ofr===OFV;
+function oferta(){
+  const K=window.KARTA||{},ij=String(K.egasi||"").trim(),tg=PREMIUM.tg,bot=PREMIUM.bot;
+  app.innerHTML=`<div class="wrap"><div class="card oft">
+   <h2>Ommaviy oferta</h2>
+   <p class="note">«Bilimdon» ilovasining Premium obunasi bo'yicha xizmat ko'rsatish shartnomasi · Tahrir: ${dd(OFV)}</p>
+   <h3>1. Umumiy qoidalar</h3>
+   <p>1.1. Ushbu hujjat O'zbekiston Respublikasi Fuqarolik kodeksiga muvofiq ommaviy oferta hisoblanadi: unda ko'rsatilgan shartlarni qabul qilgan har qanday shaxs bilan shartnoma tuziladi.</p>
+   <p>1.2. <b>Ijrochi</b> — «Bilimdon» ilovasi egasi${ij?` (${esc(ij)})`:""}. <b>Foydalanuvchi</b> — Premium obunani to'lagan shaxs (bola uchun — ota-onasi yoki qonuniy vakili).</p>
+   <p>1.3. Ilovadagi «Tanishdim va roziman» tugmasini bosish va obuna haqini to'lash oferta shartlarini to'liq qabul qilish (aksept) hisoblanadi.</p>
+   <h3>2. Xizmat tavsifi</h3>
+   <p>2.1. Premium obuna to'langan muddat davomida quyidagilarni ochadi:</p>
+   <ul><li>barcha sinflar va bog'cha mashqlari — kunlik cheklovsiz;</li><li>xatolar ustida ishlash;</li><li>o'zlashtirilgan mavzular uchun sertifikatlar;</li><li>ota-ona uchun PDF hisobot;</li><li>qo'shimcha musobaqalar (xatosiz seriya, marafon);</li><li>batafsil statistika.</li></ul>
+   <p>2.2. Bepul rejimda kuniga ${FREE} ta mashq savoli, diagnostik test, musobaqaning asosiy turlari va qisqa hisobot ochiq qoladi.</p>
+   <p>2.3. Ijrochi ilovani yaxshilash maqsadida uning tarkibi va ko'rinishini o'zgartirishi mumkin; bunda to'langan muddat davomida Premium imkoniyatlari saqlanadi.</p>
+   <h3>3. Narx va to'lov tartibi</h3>
+   <p>3.1. Tariflar: 1 oy — <b>${PREMIUM.oylik}</b>; 1 yil — <b>${PREMIUM.yillik}</b>. Narxlar ilovadagi Premium sahifasida ko'rsatiladi.</p>
+   <p>3.2. To'lov Ijrochining bank kartasiga pul o'tkazish yo'li bilan amalga oshiriladi. Foydalanuvchi to'lov cheki (skrinshot)ni Telegram orqali${bot?` (@${esc(bot)})`:""} yuboradi.</p>
+   <p>3.3. To'lov tekshirilgach, Ijrochi odatda 24 soat ichida faollashtirish havolasi yoki kodini yuboradi.</p>
+   <h3>4. Obuna muddati va qurilma</h3>
+   <p>4.1. Obuna muddati faollashtirish kunidan boshlab hisoblanadi: 1 oylik tarif — 30 kun, 1 yillik — 365 kun.</p>
+   <p>4.2. Faollashtirish kodi bitta qurilmaga (ilovadagi «Qurilma ID») bog'lanadi va boshqa qurilmada ishlamaydi. Telefon almashtirilganda Ijrochiga murojaat qilinadi.</p>
+   <p>4.3. Obuna avtomatik uzaytirilmaydi; muddat tugagach, ilova bepul rejimga qaytadi.</p>
+   <h3>5. Pulni qaytarish</h3>
+   <p>5.1. Premium faollashtirilmagan bo'lsa, Foydalanuvchi so'roviga ko'ra to'lov to'liq qaytariladi.</p>
+   <p>5.2. Faollashtirilgandan keyin Ijrochi aybi bilan Premium ishlamasa va muammo 3 ish kuni ichida bartaraf etilmasa, foydalanilmagan kunlar uchun pul qaytariladi.</p>
+   <p>5.3. Qaytarish so'rovi${tg?` Telegram orqali (@${esc(tg)})`:""} yuboriladi va 10 ish kuni ichida ko'rib chiqiladi.</p>
+   <h3>6. Taraflarning majburiyatlari</h3>
+   <p>6.1. Ijrochi to'langan Premium imkoniyatlarini taqdim etadi va murojaatlarga javob beradi.</p>
+   <p>6.2. Foydalanuvchi to'g'ri ma'lumot beradi, faollashtirish kodini boshqalarga bermaydi va ilovadan o'z maqsadida foydalanadi.</p>
+   <h3>7. Shaxsiy ma'lumotlar</h3>
+   <p>7.1. O'quvchining ismi va natijalari faqat shu qurilmada saqlanadi va Ijrochiga yuborilmaydi.</p>
+   <p>7.2. To'lovni tasdiqlash uchun Ijrochi Telegram orqali yuborilgan chek, Qurilma ID va Telegram profil ma'lumotlarini oladi hamda ularni faqat shu maqsadda ishlatadi, uchinchi shaxslarga bermaydi.</p>
+   <h3>8. Javobgarlik</h3>
+   <p>8.1. Ilova ta'limga yordamchi vosita; Ijrochi o'quvchining baholari yoki imtihon natijalari uchun kafolat bermaydi.</p>
+   <p>8.2. Foydalanuvchi qurilmadagi ma'lumotlarni o'chirib yuborsa yoki ilovani o'chirsa, natijalar tiklanmasligi mumkin; Premium kodi esa qayta kiritilishi mumkin.</p>
+   <h3>9. Nizolarni hal qilish</h3>
+   <p>9.1. Nizolar avvalo muzokara yo'li bilan hal qilinadi, kelishuvga erishilmasa — O'zbekiston Respublikasi qonunchiligiga muvofiq sudda ko'riladi.</p>
+   <h3>10. Aloqa</h3>
+   <p>${tg?`Telegram: <a href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">@${esc(tg)}</a>`:"Ilovadagi Chat bo'limi orqali"}.</p>
+   <div class="row" style="margin-top:20px">${OFOK()?`<button class="btn sec" data-act="ofback">← Premium sahifasi</button>`:`<button class="btn violet" data-act="ofrok">Tanishdim va roziman</button><button class="btn sec" data-act="ofback">Orqaga</button>`}</div>
+  </div></div>`;
+}
 const kunlik=(s,d)=>sp(Math.round(+String(s).replace(/\D/g,"")/d));
 function prem(){
   const left=freeLeft(),tg=PREMIUM.tg;
@@ -1019,11 +1070,14 @@ function prem(){
     <li>📊 Batafsil statistika: haftalik grafik va mavzular bo'yicha natijalar</li></ul>
    ${(()=>{const pl=V.pl||0,K=window.KARTA||{},kn=String(K.raqam||"").trim(),sum=pl?PREMIUM.yillik:PREMIUM.oylik,bot=PREMIUM.bot;
    return`<div class="narx"><button class="${pl?"":"on"}" data-act="plan" data-v="0"><b>${PREMIUM.oylik}</b>1 oy<small>kuniga ~${kunlik(PREMIUM.oylik,30)} so'm</small></button><button class="${pl?"on":""}" data-act="plan" data-v="1"><b>${PREMIUM.yillik}</b>1 yil<em>2 oy bepul</em><small>kuniga ~${kunlik(PREMIUM.yillik,365)} so'm</small></button></div>
+   ${OFOK()?`<div class="ofr on"><p>✅ <a href="#" data-act="oferta">Ommaviy oferta</a> shartlariga rozilik bildirgansiz.</p></div>`
+     :`<div class="ofr"><p>💳 To'lov qilishdan oldin <b>ommaviy oferta</b> (shartnoma) shartlari bilan tanishing. To'lov qilish — shartlarga rozilik bildirish hisoblanadi.</p><div class="row"><button class="btn sec" data-act="oferta">📄 Ofertani o'qish</button><button class="btn violet" data-act="ofrok">Tanishdim va roziman</button></div></div>`}
+   <div class="pay${OFOK()?"":" off"}"${OFOK()?"":' inert aria-disabled="true"'}>
    <div class="step"><i>1</i><div><b>${sum} ni kartaga o'tkazing</b><p>Click, Payme yoki bank ilovangiz orqali.</p>
     ${kn?`<div class="kbox"><div class="kn">${esc(kn)}</div>${K.egasi?`<small>${esc(K.egasi)}</small>`:""}<button data-act="kcopy">Karta raqamini nusxalash</button></div>`:`<p class="note">Karta raqami keyingi qadamda Telegram'da ko'rsatiladi.</p>`}</div></div>
    <div class="step"><i>2</i><div><b>Chek skrinshotini yuboring</b><p>Telegram ochiladi — rasmni yuborsangiz kifoya, telefon ID va tarif o'zi boradi.</p>
     ${bot?`<a class="btn violet paybtn" href="https://t.me/${esc(bot)}?start=${S.dev}_${pl}" target="_blank" rel="noopener">📸 Chekni yuborish</a>`:`<a class="btn violet paybtn" href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">📸 Chekni yuborish</a>`}</div></div>
-   <div class="step"><i>3</i><div><b>Premium yoqiladi</b><p>To'lov tekshirilgach, Telegram'ga havola keladi — uni bosing, hammasi shu.</p></div></div>`})()}
+   <div class="step"><i>3</i><div><b>Premium yoqiladi</b><p>To'lov tekshirilgach, Telegram'ga havola keladi — uni bosing, hammasi shu.</p></div></div></div>`})()}
    <details class="kod"><summary>Kodingiz bormi? Shu yerga joylang</summary>
    <div class="devid"><span>Qurilma ID</span><b>${S.dev}</b><button class="btn sec" data-act="pcopy">Nusxa olish</button></div>
    <label for="pk">Faollashtirish kodi</label><textarea id="pk" class="pk" rows="3" autocomplete="off" spellcheck="false" placeholder="Kodni shu yerga joylang"></textarea>
@@ -1065,6 +1119,9 @@ const act={
   next:()=>{if(!PR&&!freeLeft())return go({v:"prem",lim:1});V.q=gen(V.k);V.st=null;practice()},
   prem:()=>go({v:"prem"}),
   plan:v=>{V.pl=+v;prem()},
+  oferta:()=>go({v:"oferta",pl:V.pl||0,from:V.v}),
+  ofrok:()=>{S.ofr=OFV;save();go({v:"prem",pl:V.pl||0});setTimeout(()=>document.querySelector(".ofr")?.scrollIntoView({behavior:"smooth",block:"start"}),50)},
+  ofback:()=>V.from&&V.from!="prem"?go({v:V.from}):go({v:"prem",pl:V.pl||0}),
   kcopy:async()=>{const k=String((window.KARTA||{}).raqam||"").replace(/\s/g,""),m=document.getElementById("msg");try{await navigator.clipboard.writeText(k);m.textContent="Karta raqami nusxalandi ✓"}catch(e){m.textContent="Karta: "+k}},
   pcopy:async()=>{const m=document.getElementById("msg");try{await navigator.clipboard.writeText(S.dev);m.textContent="Qurilma ID nusxalandi — Telegram'ga joylang."}catch(e){m.textContent="Qurilma ID: "+S.dev}},
   pact:async()=>{const m=document.getElementById("msg"),c=document.getElementById("pk").value;if(!c.trim()){m.textContent="Avval kodni joylang.";return}m.textContent="Tekshirilmoqda…";const e=await activate(c);if(e){m.textContent=e;return}header();go({v:"prem"})},
